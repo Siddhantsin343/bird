@@ -356,10 +356,16 @@ app.get("/api/sounds", async (req, res) => {
 // SERVER
 // =====================================
 
-app.listen(PORT, () => {
-  console.log("--------------------------------");
-  console.log(`Bird API running at http://localhost:${PORT}`);
-  console.log(`eBird key: ${EBIRD_KEY ? "Loaded" : "Missing"}`);
-  console.log(`Xeno-canto key: ${XENO_KEY ? "Loaded" : "Missing"}`);
-  console.log("--------------------------------");
-});
+
+export default app;
+
+// Run local server only during development
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log("--------------------------------");
+    console.log(`Bird API running at http://localhost:${PORT}`);
+    console.log(`eBird key: ${EBIRD_KEY ? "Loaded" : "Missing"}`);
+    console.log(`Xeno-canto key: ${XENO_KEY ? "Loaded" : "Missing"}`);
+    console.log("--------------------------------");
+  });
+}
