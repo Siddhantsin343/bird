@@ -50,8 +50,8 @@ export default function App() {
       </main>
       <footer className="bg-navy px-4 py-8 text-center text-white">
         <p className="font-display text-2xl font-semibold text-lime">Chirpy</p>
-        <p className="mt-1">A bird sound website made for learning.</p>
-        <p className="mt-3 flex justify-center gap-5 underline">
+        <p className="mt-1 text-white/70">Discover birds. Listen closer. Stay curious.</p>
+        <p className="mt-3 flex justify-center gap-5 text-sm underline underline-offset-4">
           {PAGES.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </p>
       </footer>

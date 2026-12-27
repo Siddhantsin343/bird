@@ -12,10 +12,15 @@
   --color-sun: #ffc94d;
 }
 
-body { @apply bg-teal/5 font-sans text-navy; }
+html { scroll-behavior: smooth; }
+body { @apply bg-[#f7faf9] font-sans text-navy antialiased; }
 button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--color-plum); outline-offset: 3px; }
+::selection { background: #c5e84a; color: #1e2470; }
 
 .pop { animation: pop 0.5s ease-out; }
 @keyframes pop { from { opacity: 0; transform: scale(0.85); } }
-@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
